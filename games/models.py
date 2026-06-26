@@ -31,6 +31,9 @@ class Game(models.Model):
     # DecimalField is used for storing currency to prevent floating-point rounding issues.
     # max_digits=6 allows values up to 9999.99, and decimal_places=2 specifies two decimal points.
     price = models.DecimalField(max_digits=6, decimal_places=2)
+    
+    # Track availability status of the game product (matching frontend Game schema)
+    available = models.BooleanField(default=True)
 
     def __str__(self):
         return self.title
